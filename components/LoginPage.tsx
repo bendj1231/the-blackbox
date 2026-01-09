@@ -59,7 +59,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onCancel }
                 THE BLACK BOX
             </h1>
             <p className="text-zinc-400 text-xs uppercase tracking-widest mt-2">
-                Secure Access Terminal
+                Deeply Guarded Information Access
             </p>
         </div>
 

@@ -14,7 +14,7 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 4000); // 4 seconds loading screen
+    }, 6000); // Extended to 6 seconds loading screen
     return () => clearTimeout(timer);
   }, []);
 
