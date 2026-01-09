@@ -1,0 +1,129 @@
+import React, { useState } from 'react';
+import { useConfig } from '../context/ConfigContext';
+
+interface LoginPageProps {
+  onLoginSuccess: () => void;
+  onCancel: () => void;
+}
+
+export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onCancel }) => {
+  const { config } = useConfig();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setIsLoading(true);
+
+    // Simulate network delay for effect
+    setTimeout(() => {
+      // Enforce specific admin credentials (LEOPARD or TIGER)
+      if ((username === 'LEOPARD' && password === 'RPC1993') || 
+          (username === 'TIGER' && password === 'RPC1884')) {
+        setIsLoading(false);
+        onLoginSuccess();
+      } else {
+        setIsLoading(false);
+        if (username.trim().length === 0 || password.trim().length === 0) {
+            setError('CREDENTIALS REQUIRED');
+        } else {
+            setError('ACCESS DENIED: INVALID CREDENTIALS');
+        }
+      }
+    }, 1500);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black overflow-hidden font-sans">
+      {/* Background with overlay */}
+      <div className="absolute inset-0 z-0">
+        <img 
+            src={config.images.BLACK_BOX_BG} 
+            alt="Login Background" 
+            className="w-full h-full object-cover opacity-60 filter blur-sm scale-105"
+        />
+        <div className="absolute inset-0 bg-black/70"></div>
+      </div>
+
+      <div className="relative z-10 w-full max-w-md p-8 animate-in fade-in zoom-in duration-700">
+        <div className="flex flex-col items-center mb-10">
+            <img 
+                src={config.images.LOGO} 
+                alt="Wing Mentor Logo" 
+                className="w-24 h-24 object-contain mb-6 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] filter brightness-0 invert"
+            />
+            <h1 className="text-3xl font-bold brand-font text-white uppercase tracking-[0.2em] text-center">
+                THE BLACK BOX
+            </h1>
+            <p className="text-zinc-400 text-xs uppercase tracking-widest mt-2">
+                Secure Access Terminal
+            </p>
+        </div>
+
+        <form onSubmit={handleLogin} className="space-y-5 bg-zinc-900/80 backdrop-blur-md p-8 rounded-xl border border-zinc-800 shadow-2xl">
+            {error && (
+                <div className="bg-red-900/50 border border-red-500 text-red-200 text-xs font-bold uppercase p-3 rounded text-center animate-pulse">
+                    {error}
+                </div>
+            )}
+            
+            <div className="space-y-1">
+                <label className="text-[10px] font-bold uppercase text-zinc-500 tracking-wider">Callsign / Username</label>
+                <div className="relative">
+                    <i className="fas fa-user absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                    <input 
+                        type="text" 
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        className="w-full bg-black/50 border border-zinc-700 text-white pl-9 pr-4 py-3 rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-mono tracking-wide placeholder-zinc-700"
+                        placeholder="ENTER CALLSIGN"
+                    />
+                </div>
+            </div>
+
+            <div className="space-y-1">
+                <label className="text-[10px] font-bold uppercase text-zinc-500 tracking-wider">Password</label>
+                <div className="relative">
+                    <i className="fas fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                    <input 
+                        type="password" 
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full bg-black/50 border border-zinc-700 text-white pl-9 pr-4 py-3 rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all text-sm font-mono tracking-wide placeholder-zinc-700"
+                        placeholder="••••••••"
+                    />
+                </div>
+            </div>
+
+            <button 
+                type="submit"
+                disabled={isLoading}
+                className={`w-full py-3 bg-red-700 hover:bg-red-600 text-white font-bold uppercase tracking-widest text-xs rounded transition-all shadow-[0_0_20px_rgba(185,28,28,0.3)] hover:shadow-[0_0_30px_rgba(185,28,28,0.5)] flex justify-center items-center gap-2 ${isLoading ? 'opacity-80 cursor-wait' : ''}`}
+            >
+                {isLoading ? (
+                    <>
+                        <i className="fas fa-spinner fa-spin"></i> Verifying Credentials...
+                    </>
+                ) : (
+                    <>
+                        Unlock Vault <i className="fas fa-unlock"></i>
+                    </>
+                )}
+            </button>
+        </form>
+
+        <div className="mt-6 text-center">
+            <button 
+                onClick={onCancel}
+                className="text-zinc-500 hover:text-white text-[10px] font-bold uppercase tracking-widest transition-colors border-b border-transparent hover:border-white pb-0.5"
+            >
+                Return to Gate
+            </button>
+        </div>
+      </div>
+    </div>
+  );
+};

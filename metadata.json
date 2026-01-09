@@ -1,0 +1,7 @@
+{
+  "name": "The Black Box",
+  "description": "Deeply guarded information access for pilots.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
